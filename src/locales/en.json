@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "Fake Artist",
+    "newGame": "New Game",
+    "continueGame": "Continue Game",
+    "statistics": "Statistics",
+    "subtitle": "Web adaptation of \"A Fake Artist Goes to New York\""
+  },
+  "setup": {
+    "title": "Player Setup",
+    "addPlayer": "Add Player",
+    "playerName": "Player name",
+    "remove": "Remove",
+    "startGame": "Start Game",
+    "minPlayers": "You need at least 3 players to start",
+    "maxPlayers": "Maximum 12 players allowed",
+    "duplicateName": "Player name already exists"
+  },
+  "roleReveal": {
+    "title": "Role Reveal",
+    "passDevice": "Pass the device to each player to see their role",
+    "viewRole": "View My Role",
+    "hideRole": "Hide Role",
+    "allRevealed": "All players have seen their roles",
+    "startDrawing": "Start Drawing Phase",
+    "round": "Round {{round}}",
+    "realArtist": {
+      "title": "You are a Real Artist",
+      "category": "Category: {{category}}",
+      "word": "Word: {{word}}",
+      "instruction": "Draw this word without being too obvious!"
+    },
+    "fakeArtist": {
+      "title": "You are the Fake Artist!",
+      "category": "Category: {{category}}",
+      "instruction": "You don't know the word. Try to blend in while drawing!",
+      "noCategory": "No category hint available"
+    }
+  },
+  "drawing": {
+    "title": "Drawing Phase",
+    "instruction": "All players draw on physical paper",
+    "round": "Round {{current}} of {{total}}",
+    "category": "Category: {{category}}",
+    "nextRound": "Next Round",
+    "finishDrawing": "Finish Drawing & Vote"
+  },
+  "voting": {
+    "title": "Voting Phase",
+    "instruction": "Choose who to accuse as the fake artist",
+    "selectPlayer": "Select a player to vote for",
+    "submitVote": "Submit Vote",
+    "voteCount": "{{count}} vote",
+    "voteCount_plural": "{{count}} votes",
+    "allVoted": "All votes submitted",
+    "proceedToResults": "See Results"
+  },
+  "guess": {
+    "title": "Fake Artist Caught!",
+    "instruction": "The fake artist was caught! Can they guess the word?",
+    "fakeArtistIs": "The fake artist is: {{name}}",
+    "enterGuess": "Enter your guess",
+    "submitGuess": "Submit Guess",
+    "placeholder": "Type the word you think it was"
+  },
+  "roundResults": {
+    "title": "Round Results",
+    "fakeEscaped": "Fake Artist Escaped!",
+    "fakeCaught": "Fake Artist Caught!",
+    "correctGuess": "Correct Guess!",
+    "wrongGuess": "Wrong Guess!",
+    "theWord": "The word was: {{word}}",
+    "fakeArtist": "Fake Artist: {{name}}",
+    "voteTied": "Vote was tied",
+    "votedFor": "Most voted for: {{name}}",
+    "guessed": "Guessed: {{guess}}",
+    "scoring": {
+      "fakeEscaped": "Fake artist escapes: +2 points to {{name}}",
+      "fakeCaughtCorrect": "Fake caught but guessed correctly: +1 point to {{name}}",
+      "fakeCaughtWrong": "Fake caught and wrong guess: +1 point to each artist"
+    },
+    "nextRound": "Next Round",
+    "endGame": "End Game"
+  },
+  "gameEnd": {
+    "title": "Game Over!",
+    "winner": "Winner: {{name}}",
+    "winners": "Winners (Tied): {{names}}",
+    "finalScores": "Final Scores",
+    "newGame": "New Game",
+    "backToHome": "Back to Home"
+  },
+  "settings": {
+    "title": "Settings",
+    "targetScore": "Target Score",
+    "targetScoreDesc": "First player to reach this score wins",
+    "drawingRounds": "Drawing Rounds",
+    "drawingRoundsDesc": "Number of drawing rounds per turn",
+    "categories": "Categories",
+    "categoriesEnabled": "Show categories to players",
+    "categoriesDisabled": "Categories hidden",
+    "language": "Language",
+    "english": "English",
+    "swedish": "Swedish"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "gamesPlayed": "Games Played",
+    "totalRounds": "Total Rounds",
+    "winRate": "Win Rate",
+    "fakeArtistRate": "Times as Fake Artist",
+    "noStats": "No statistics available yet",
+    "playerStats": "Player Statistics"
+  },
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "points": "{{count}} point",
+    "points_plural": "{{count}} points",
+    "player": "Player",
+    "players": "Players",
+    "round": "Round",
+    "score": "Score"
+  },
+  "errors": {
+    "generic": "Something went wrong",
+    "loadFailed": "Failed to load game state",
+    "saveFailed": "Failed to save game state",
+    "noPlayers": "No players added",
+    "invalidName": "Invalid player name"
+  }
+}

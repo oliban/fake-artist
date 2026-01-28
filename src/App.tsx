@@ -1,27 +1,31 @@
 import { useGame } from './context/GameContext';
+import { useTranslation } from 'react-i18next';
+import { useLanguageSync } from './hooks/useLanguageSync';
 import './App.css';
 
 function App() {
   const { state, setPhase, updateSettings, resetGame } = useGame();
+  const { t } = useTranslation();
+  useLanguageSync(); // Sync i18next with GameContext language
 
   return (
     <div className="App">
-      <h1>Fake Artist</h1>
+      <h1>{t('home.title')}</h1>
       <div className="card">
         <p>Current Phase: <strong>{state.phase}</strong></p>
-        <p>Current Round: <strong>{state.currentRound}</strong></p>
-        <p>Language: <strong>{state.settings.language}</strong></p>
-        <p>Players: <strong>{state.players.length}</strong></p>
+        <p>{t('common.round')}: <strong>{state.currentRound}</strong></p>
+        <p>{t('settings.language')}: <strong>{state.settings.language === 'en' ? t('settings.english') : t('settings.swedish')}</strong></p>
+        <p>{t('common.players')}: <strong>{state.players.length}</strong></p>
 
         <div style={{ marginTop: '20px' }}>
           <button onClick={() => setPhase('roleReveal')}>
-            Set Phase: Role Reveal
+            Set Phase: {t('roleReveal.title')}
           </button>
           <button onClick={() => updateSettings({ language: state.settings.language === 'en' ? 'sv' : 'en' })}>
-            Toggle Language
+            {state.settings.language === 'en' ? t('settings.swedish') : t('settings.english')}
           </button>
           <button onClick={resetGame}>
-            Reset Game
+            {t('home.newGame')}
           </button>
         </div>
 
@@ -30,7 +34,7 @@ function App() {
         </p>
       </div>
       <p className="read-the-docs">
-        Web adaptation of "A Fake Artist Goes to New York"
+        {t('home.subtitle')}
       </p>
     </div>
   );

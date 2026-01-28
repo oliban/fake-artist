@@ -1,0 +1,141 @@
+{
+  "home": {
+    "title": "Falsk Konstnär",
+    "newGame": "Nytt Spel",
+    "continueGame": "Fortsätt Spel",
+    "statistics": "Statistik",
+    "subtitle": "Webbversion av \"A Fake Artist Goes to New York\""
+  },
+  "setup": {
+    "title": "Spelarinställningar",
+    "addPlayer": "Lägg till Spelare",
+    "playerName": "Spelarnamn",
+    "remove": "Ta bort",
+    "startGame": "Starta Spel",
+    "minPlayers": "Du behöver minst 3 spelare för att starta",
+    "maxPlayers": "Maximalt 12 spelare tillåtna",
+    "duplicateName": "Spelarnamnet finns redan"
+  },
+  "roleReveal": {
+    "title": "Rollavslöjande",
+    "passDevice": "Skicka enheten till varje spelare för att se sin roll",
+    "viewRole": "Visa Min Roll",
+    "hideRole": "Dölj Roll",
+    "allRevealed": "Alla spelare har sett sina roller",
+    "startDrawing": "Starta Ritfas",
+    "round": "Omgång {{round}}",
+    "realArtist": {
+      "title": "Du är en Riktig Konstnär",
+      "category": "Kategori: {{category}}",
+      "word": "Ord: {{word}}",
+      "instruction": "Rita detta ord utan att vara för uppenbar!"
+    },
+    "fakeArtist": {
+      "title": "Du är den Falska Konstnären!",
+      "category": "Kategori: {{category}}",
+      "instruction": "Du känner inte till ordet. Försök smälta in medan du ritar!",
+      "noCategory": "Ingen kategoriled tillgänglig"
+    }
+  },
+  "drawing": {
+    "title": "Ritfas",
+    "instruction": "Alla spelare ritar på fysiskt papper",
+    "round": "Omgång {{current}} av {{total}}",
+    "category": "Kategori: {{category}}",
+    "nextRound": "Nästa Omgång",
+    "finishDrawing": "Avsluta Ritande & Rösta"
+  },
+  "voting": {
+    "title": "Röstningsfas",
+    "instruction": "Välj vem du tror är den falska konstnären",
+    "selectPlayer": "Välj en spelare att rösta på",
+    "submitVote": "Skicka Röst",
+    "voteCount": "{{count}} röst",
+    "voteCount_plural": "{{count}} röster",
+    "allVoted": "Alla röster inlämnade",
+    "proceedToResults": "Se Resultat"
+  },
+  "guess": {
+    "title": "Falsk Konstnär Ertappad!",
+    "instruction": "Den falska konstnären blev ertappad! Kan de gissa ordet?",
+    "fakeArtistIs": "Den falska konstnären är: {{name}}",
+    "enterGuess": "Skriv in din gissning",
+    "submitGuess": "Skicka Gissning",
+    "placeholder": "Skriv ordet du tror det var"
+  },
+  "roundResults": {
+    "title": "Omgångsresultat",
+    "fakeEscaped": "Falsk Konstnär Slapp Undan!",
+    "fakeCaught": "Falsk Konstnär Ertappad!",
+    "correctGuess": "Rätt Gissning!",
+    "wrongGuess": "Fel Gissning!",
+    "theWord": "Ordet var: {{word}}",
+    "fakeArtist": "Falsk Konstnär: {{name}}",
+    "voteTied": "Röstningen var oavgjord",
+    "votedFor": "Flest röster för: {{name}}",
+    "guessed": "Gissade: {{guess}}",
+    "scoring": {
+      "fakeEscaped": "Falsk konstnär slapp undan: +2 poäng till {{name}}",
+      "fakeCaughtCorrect": "Falsk ertappad men gissade rätt: +1 poäng till {{name}}",
+      "fakeCaughtWrong": "Falsk ertappad och fel gissning: +1 poäng till varje konstnär"
+    },
+    "nextRound": "Nästa Omgång",
+    "endGame": "Avsluta Spel"
+  },
+  "gameEnd": {
+    "title": "Spelet Slut!",
+    "winner": "Vinnare: {{name}}",
+    "winners": "Vinnare (Oavgjort): {{names}}",
+    "finalScores": "Slutpoäng",
+    "newGame": "Nytt Spel",
+    "backToHome": "Tillbaka till Hem"
+  },
+  "settings": {
+    "title": "Inställningar",
+    "targetScore": "Målpoäng",
+    "targetScoreDesc": "Första spelaren som når denna poäng vinner",
+    "drawingRounds": "Ritomgångar",
+    "drawingRoundsDesc": "Antal ritomgångar per tur",
+    "categories": "Kategorier",
+    "categoriesEnabled": "Visa kategorier för spelare",
+    "categoriesDisabled": "Kategorier dolda",
+    "language": "Språk",
+    "english": "Engelska",
+    "swedish": "Svenska"
+  },
+  "statistics": {
+    "title": "Statistik",
+    "gamesPlayed": "Spelade Spel",
+    "totalRounds": "Totala Omgångar",
+    "winRate": "Vinstandel",
+    "fakeArtistRate": "Gånger som Falsk Konstnär",
+    "noStats": "Ingen statistik tillgänglig ännu",
+    "playerStats": "Spelarstatistik"
+  },
+  "common": {
+    "next": "Nästa",
+    "back": "Tillbaka",
+    "cancel": "Avbryt",
+    "confirm": "Bekräfta",
+    "close": "Stäng",
+    "save": "Spara",
+    "edit": "Redigera",
+    "delete": "Ta bort",
+    "yes": "Ja",
+    "no": "Nej",
+    "ok": "OK",
+    "points": "{{count}} poäng",
+    "points_plural": "{{count}} poäng",
+    "player": "Spelare",
+    "players": "Spelare",
+    "round": "Omgång",
+    "score": "Poäng"
+  },
+  "errors": {
+    "generic": "Något gick fel",
+    "loadFailed": "Kunde inte ladda spelstatus",
+    "saveFailed": "Kunde inte spara spelstatus",
+    "noPlayers": "Inga spelare tillagda",
+    "invalidName": "Ogiltigt spelarnamn"
+  }
+}
