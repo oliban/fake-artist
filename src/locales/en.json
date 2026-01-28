@@ -50,6 +50,7 @@
     "title": "Voting Phase",
     "instruction": "Choose who to accuse as the fake artist",
     "selectPlayer": "Select a player to vote for",
+    "noMajority": "No Majority / Tie",
     "submitVote": "Submit Vote",
     "voteCount": "{{count}} vote",
     "voteCount_plural": "{{count}} votes",

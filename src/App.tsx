@@ -6,6 +6,7 @@ import { HomeScreen } from './components/HomeScreen';
 import { StatisticsScreen } from './components/StatisticsScreen';
 import { RoleReveal } from './components/RoleReveal';
 import { DrawingPhase } from './components/DrawingPhase';
+import { VoteEntry } from './components/VoteEntry';
 import './App.css';
 
 function App() {
@@ -33,6 +34,14 @@ function App() {
     return (
       <Layout>
         <DrawingPhase />
+      </Layout>
+    );
+  }
+
+  if (state.phase === 'voting') {
+    return (
+      <Layout>
+        <VoteEntry />
       </Layout>
     );
   }

@@ -50,6 +50,7 @@
     "title": "Röstningsfas",
     "instruction": "Välj vem du tror är den falska konstnären",
     "selectPlayer": "Välj en spelare att rösta på",
+    "noMajority": "Ingen Majoritet / Oavgjort",
     "submitVote": "Skicka Röst",
     "voteCount": "{{count}} röst",
     "voteCount_plural": "{{count}} röster",
