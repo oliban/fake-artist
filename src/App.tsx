@@ -9,6 +9,7 @@ import { DrawingPhase } from './components/DrawingPhase';
 import { VoteEntry } from './components/VoteEntry';
 import { GuessPhase } from './components/GuessPhase';
 import { RoundResults } from './components/RoundResults';
+import { GameEnd } from './components/GameEnd';
 import './App.css';
 
 function App() {
@@ -60,6 +61,14 @@ function App() {
     return (
       <Layout>
         <RoundResults />
+      </Layout>
+    );
+  }
+
+  if (state.phase === 'gameEnd') {
+    return (
+      <Layout>
+        <GameEnd />
       </Layout>
     );
   }

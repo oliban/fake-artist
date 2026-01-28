@@ -1,0 +1,432 @@
+.game-end {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  animation: fadeIn var(--transition-base);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  opacity: 0;
+  animation: confettiFall 3s linear infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    top: -10%;
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    top: 110%;
+    opacity: 0.5;
+    transform: translateX(100px) rotate(720deg);
+  }
+}
+
+.game-end-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.game-end-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 0;
+  animation: pulse 2s ease infinite;
+}
+
+.winner-card {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  background: linear-gradient(135deg, rgba(255, 217, 61, 0.2) 0%, rgba(255, 107, 157, 0.1) 100%);
+  border: 4px solid var(--color-accent);
+  position: relative;
+  overflow: hidden;
+  animation: slideDown 0.5s ease;
+}
+
+.winner-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 217, 61, 0.1) 0%, transparent 70%);
+  animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.trophy-icon {
+  font-size: 6rem;
+  margin-bottom: var(--spacing-md);
+  animation: bounce 1s ease infinite;
+  position: relative;
+  z-index: 1;
+}
+
+.winner-announcement {
+  font-size: 2.5rem;
+  margin: var(--spacing-lg) 0;
+  color: var(--color-text-primary);
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 2px 4px rgba(255, 217, 61, 0.3);
+}
+
+.winner-score {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 2px 4px rgba(255, 217, 61, 0.3);
+}
+
+.scores-card {
+  padding: var(--spacing-2xl);
+  animation: slideUp 0.5s ease 0.2s backwards;
+}
+
+.scores-card h3 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: var(--spacing-xl);
+  color: var(--color-text-primary);
+}
+
+.final-scores-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.final-score-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-bg-main);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border);
+  transition: all var(--transition-base);
+  animation: slideUp 0.3s ease backwards;
+}
+
+.final-score-row:nth-child(1) {
+  animation-delay: 0.3s;
+}
+
+.final-score-row:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.final-score-row:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.final-score-row:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.final-score-row:nth-child(5) {
+  animation-delay: 0.7s;
+}
+
+.final-score-row.winner {
+  background: linear-gradient(135deg, rgba(255, 217, 61, 0.15) 0%, rgba(255, 217, 61, 0.05) 100%);
+  border-color: var(--color-accent);
+  box-shadow: 0 4px 12px rgba(255, 217, 61, 0.3);
+}
+
+.final-score-row.first-place {
+  transform: scale(1.02);
+}
+
+.final-score-row:hover {
+  transform: translateX(8px) scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.rank-badge {
+  font-size: 2rem;
+  min-width: 60px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.player-info {
+  flex: 1;
+}
+
+.player-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.player-score {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  min-width: 80px;
+  text-align: center;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(255, 160, 122, 0.1) 100%);
+  border-radius: var(--radius-full);
+}
+
+.winner .player-score {
+  color: var(--color-accent);
+  background: linear-gradient(135deg, rgba(255, 217, 61, 0.2) 0%, rgba(255, 217, 61, 0.1) 100%);
+}
+
+.game-summary {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.05) 0%, rgba(199, 125, 255, 0.05) 100%);
+  border-radius: var(--radius-md);
+  border-top: 3px solid var(--color-primary);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.summary-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+  animation: slideUp 0.5s ease 0.8s backwards;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  min-width: 200px;
+}
+
+.primary-button.new-game {
+  background: linear-gradient(135deg, var(--color-success) 0%, #5AB86F 100%);
+  color: var(--color-text-white);
+}
+
+.primary-button.new-game:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.secondary-button {
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+.secondary-button:hover {
+  background: var(--color-bg-hover);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .game-end {
+    padding: var(--spacing-sm);
+  }
+
+  .game-end-title {
+    font-size: 2.5rem;
+  }
+
+  .winner-card {
+    padding: var(--spacing-xl);
+  }
+
+  .trophy-icon {
+    font-size: 4.5rem;
+  }
+
+  .winner-announcement {
+    font-size: 2rem;
+  }
+
+  .winner-score {
+    font-size: 1.5rem;
+  }
+
+  .scores-card {
+    padding: var(--spacing-xl);
+  }
+
+  .scores-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .final-score-row {
+    padding: var(--spacing-md);
+  }
+
+  .rank-badge {
+    font-size: 1.5rem;
+    min-width: 50px;
+  }
+
+  .player-name {
+    font-size: 1.2rem;
+  }
+
+  .player-score {
+    font-size: 1.5rem;
+    min-width: 60px;
+  }
+
+  .summary-value {
+    font-size: 1.5rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-end-title {
+    font-size: 2rem;
+  }
+
+  .winner-card {
+    padding: var(--spacing-lg);
+  }
+
+  .trophy-icon {
+    font-size: 3.5rem;
+  }
+
+  .winner-announcement {
+    font-size: 1.5rem;
+  }
+
+  .winner-score {
+    font-size: 1.3rem;
+  }
+
+  .scores-card {
+    padding: var(--spacing-lg);
+  }
+
+  .scores-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .final-score-row {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .rank-badge {
+    font-size: 1.3rem;
+    min-width: 45px;
+  }
+
+  .player-name {
+    font-size: 1rem;
+  }
+
+  .player-score {
+    font-size: 1.3rem;
+    min-width: 50px;
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+
+  .game-summary {
+    gap: var(--spacing-xl);
+  }
+
+  .summary-label {
+    font-size: 0.8rem;
+  }
+
+  .summary-value {
+    font-size: 1.3rem;
+  }
+
+  .primary-button,
+  .secondary-button {
+    font-size: 1rem;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+}
