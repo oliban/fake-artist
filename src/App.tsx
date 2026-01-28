@@ -2,6 +2,7 @@ import { useGame } from './context/GameContext';
 import { useTranslation } from 'react-i18next';
 import { useLanguageSync } from './hooks/useLanguageSync';
 import { Layout } from './components/Layout';
+import { PlayerSetup } from './components/PlayerSetup';
 import './App.css';
 
 function App() {
@@ -25,6 +26,15 @@ function App() {
     setPhase('roleReveal');
   };
 
+  // Render appropriate component based on game phase
+  if (state.phase === 'setup') {
+    return (
+      <Layout>
+        <PlayerSetup />
+      </Layout>
+    );
+  }
+
   return (
     <Layout>
       <div className="App">
@@ -41,6 +51,9 @@ function App() {
             </button>
             <button onClick={() => setPhase('roleReveal')}>
               Set Phase: {t('roleReveal.title')}
+            </button>
+            <button onClick={() => setPhase('setup')}>
+              Set Phase: {t('setup.title')}
             </button>
             <button onClick={() => updateSettings({ language: state.settings.language === 'en' ? 'sv' : 'en' })}>
               {state.settings.language === 'en' ? t('settings.swedish') : t('settings.english')}
