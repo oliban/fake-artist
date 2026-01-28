@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguageSync } from './hooks/useLanguageSync';
 import { Layout } from './components/Layout';
 import { PlayerSetup } from './components/PlayerSetup';
+import { RoleReveal } from './components/RoleReveal';
 import './App.css';
 
 function App() {
@@ -31,6 +32,14 @@ function App() {
     return (
       <Layout>
         <PlayerSetup />
+      </Layout>
+    );
+  }
+
+  if (state.phase === 'roleReveal') {
+    return (
+      <Layout>
+        <RoleReveal />
       </Layout>
     );
   }
