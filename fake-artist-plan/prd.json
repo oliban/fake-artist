@@ -110,7 +110,7 @@
         "View Statistics button navigates to stats screen"
       ],
       "priority": 6,
-      "passes": false,
+      "passes": true,
       "blockedBy": [
         "BP-005"
       ],

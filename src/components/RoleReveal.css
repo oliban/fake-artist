@@ -1,0 +1,244 @@
+.role-reveal {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  animation: fadeIn var(--transition-base);
+}
+
+.role-reveal h1 {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.round-indicator {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.role-reveal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.pass-device-text {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(77, 168, 218, 0.1) 100%);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-info);
+}
+
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+  padding: var(--spacing-xl);
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm);
+}
+
+.player-reveal-item {
+  animation: slideUp var(--transition-base);
+}
+
+.player-reveal-button {
+  width: 100%;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--color-bg-card) 0%, var(--color-bg-main) 100%);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.player-reveal-button:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.player-reveal-button.viewed {
+  border-color: var(--color-success);
+  background: linear-gradient(135deg, var(--color-bg-card) 0%, rgba(107, 207, 127, 0.05) 100%);
+}
+
+.player-reveal-button.revealed {
+  border-color: var(--color-primary);
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.05) 0%, rgba(255, 160, 122, 0.05) 100%);
+  min-height: 200px;
+}
+
+.player-reveal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.player-reveal-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkmark {
+  font-size: 1.5rem;
+  color: var(--color-success);
+  font-weight: 700;
+  animation: bounce 0.6s ease;
+  flex-shrink: 0;
+}
+
+.role-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 2px solid var(--color-border);
+  animation: slideDown var(--transition-base);
+}
+
+.role-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+
+.real-artist-title {
+  background: linear-gradient(135deg, var(--color-success) 0%, #5AB86F 100%);
+  color: var(--color-text-white);
+}
+
+.fake-artist-title {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: var(--color-text-white);
+  animation: pulse 1.5s ease infinite;
+}
+
+.role-category {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: center;
+  padding: var(--spacing-sm);
+  background: rgba(78, 205, 196, 0.1);
+  border-radius: var(--radius-sm);
+}
+
+.role-word {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-primary);
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(255, 160, 122, 0.1) 100%);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-primary);
+}
+
+.role-instruction {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-style: italic;
+  padding: var(--spacing-sm);
+}
+
+.all-revealed-message {
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-success);
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(107, 207, 127, 0.1) 0%, rgba(90, 184, 111, 0.1) 100%);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-success);
+  animation: slideDown var(--transition-base);
+}
+
+.proceed-button {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: 1.2rem;
+  margin-top: var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-success) 0%, #5AB86F 100%);
+}
+
+.proceed-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .role-reveal {
+    padding: var(--spacing-sm);
+  }
+
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player-reveal-name {
+    font-size: 1.1rem;
+  }
+
+  .role-title {
+    font-size: 1.1rem;
+  }
+
+  .role-word {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .role-reveal {
+    padding: var(--spacing-xs);
+  }
+
+  .player-reveal-button {
+    padding: var(--spacing-md);
+  }
+
+  .role-title {
+    font-size: 1rem;
+    padding: var(--spacing-sm);
+  }
+
+  .role-word {
+    font-size: 1.2rem;
+    padding: var(--spacing-sm);
+  }
+
+  .proceed-button {
+    font-size: 1rem;
+    padding: var(--spacing-md);
+  }
+}

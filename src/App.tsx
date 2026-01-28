@@ -4,6 +4,7 @@ import { useLanguageSync } from './hooks/useLanguageSync';
 import { Layout } from './components/Layout';
 import { HomeScreen } from './components/HomeScreen';
 import { StatisticsScreen } from './components/StatisticsScreen';
+import { RoleReveal } from './components/RoleReveal';
 import './App.css';
 
 function App() {
@@ -15,6 +16,14 @@ function App() {
     return (
       <Layout>
         <StatisticsScreen onBack={() => setShowStatistics(false)} />
+      </Layout>
+    );
+  }
+
+  if (state.phase === 'roleReveal') {
+    return (
+      <Layout>
+        <RoleReveal />
       </Layout>
     );
   }
