@@ -112,6 +112,10 @@
     "noStats": "No statistics available yet",
     "playerStats": "Player Statistics"
   },
+  "scoreboard": {
+    "title": "Scoreboard",
+    "noPlayers": "No players yet"
+  },
   "common": {
     "next": "Next",
     "back": "Back",

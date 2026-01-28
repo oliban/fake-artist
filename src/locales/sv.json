@@ -112,6 +112,10 @@
     "noStats": "Ingen statistik tillgänglig ännu",
     "playerStats": "Spelarstatistik"
   },
+  "scoreboard": {
+    "title": "Resultattavla",
+    "noPlayers": "Inga spelare ännu"
+  },
   "common": {
     "next": "Nästa",
     "back": "Tillbaka",

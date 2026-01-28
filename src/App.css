@@ -1,14 +1,21 @@
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.App {
   text-align: center;
+  padding: var(--spacing-md);
+  animation: fadeIn var(--transition-base);
 }
 
 .card {
-  padding: 2em;
+  margin: var(--spacing-lg) auto;
+  max-width: 600px;
 }
 
 .read-the-docs {
-  color: #888;
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-lg);
+  font-size: 0.9rem;
 }
