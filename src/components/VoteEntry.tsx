@@ -6,37 +6,38 @@ import './VoteEntry.css';
 export const VoteEntry: React.FC = () => {
   const { state, setPhase } = useGame();
   const { t } = useTranslation();
-  const [selectedPlayerIndex, setSelectedPlayerIndex] = useState<number | null>(null);
-  const [selectedNoMajority, setSelectedNoMajority] = useState<boolean>(false);
+  // Allow multiple selections for ties (official rules: all tied players are named)
+  const [selectedPlayerIndices, setSelectedPlayerIndices] = useState<number[]>([]);
 
   const handlePlayerSelect = (index: number) => {
-    setSelectedPlayerIndex(index);
-    setSelectedNoMajority(false);
-  };
-
-  const handleNoMajoritySelect = () => {
-    setSelectedNoMajority(true);
-    setSelectedPlayerIndex(null);
+    setSelectedPlayerIndices(prev => {
+      if (prev.includes(index)) {
+        // Deselect if already selected
+        return prev.filter(i => i !== index);
+      } else {
+        // Add to selection
+        return [...prev, index];
+      }
+    });
   };
 
   const handleSubmit = () => {
-    if (selectedNoMajority) {
-      // No majority means fake artist escapes
+    if (selectedPlayerIndices.length === 0) return;
+
+    // Official rules: In a tie, all tied players are named as the fake artist
+    // If fake artist is among those selected/tied, they are caught
+    const fakeArtistCaught = selectedPlayerIndices.includes(state.fakeArtistIndex!);
+
+    if (fakeArtistCaught) {
+      // Fake artist was caught - they get to guess
+      setPhase('guess');
+    } else {
+      // Fake artist not among accused - they escape
       setPhase('roundResults');
-    } else if (selectedPlayerIndex !== null) {
-      // A player was accused - check if it's the fake artist
-      // Go to guess phase if fake artist caught, or roundResults if wrong player
-      if (selectedPlayerIndex === state.fakeArtistIndex) {
-        // Fake artist was caught - they get to guess
-        setPhase('guess');
-      } else {
-        // Wrong player accused - fake artist escapes
-        setPhase('roundResults');
-      }
     }
   };
 
-  const isSubmitDisabled = selectedPlayerIndex === null && !selectedNoMajority;
+  const isSubmitDisabled = selectedPlayerIndices.length === 0;
 
   return (
     <div className="vote-entry">
@@ -47,34 +48,35 @@ export const VoteEntry: React.FC = () => {
       </div>
 
       <div className="card vote-entry-card">
-        <p className="vote-instruction">{t('voting.instruction')}</p>
+        <div className="vote-instruction">
+          <p className="vote-instruction-text">{t('voting.instruction')}</p>
+          <table className="scores-table">
+            <tbody>
+              {state.players.map((player) => (
+                <tr key={player.name}>
+                  <td className="scores-table-name">{player.name}</td>
+                  <td className="scores-table-score">{state.scores[player.name] || 0}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <div className="voting-options">
+          <p className="tie-hint">{t('voting.tieHint')}</p>
           <div className="players-voting-grid">
             {state.players.map((player, index) => (
               <button
                 key={index}
-                className={`player-vote-option ${selectedPlayerIndex === index ? 'selected' : ''}`}
+                className={`player-vote-option ${selectedPlayerIndices.includes(index) ? 'selected' : ''}`}
                 onClick={() => handlePlayerSelect(index)}
               >
                 <span className="player-vote-name">{player.name}</span>
-                {selectedPlayerIndex === index && (
+                {selectedPlayerIndices.includes(index) && (
                   <span className="selection-indicator" aria-label="Selected">✓</span>
                 )}
               </button>
             ))}
-          </div>
-
-          <div className="no-majority-option">
-            <button
-              className={`no-majority-button ${selectedNoMajority ? 'selected' : ''}`}
-              onClick={handleNoMajoritySelect}
-            >
-              <span className="no-majority-text">{t('voting.noMajority')}</span>
-              {selectedNoMajority && (
-                <span className="selection-indicator" aria-label="Selected">✓</span>
-              )}
-            </button>
           </div>
         </div>
 

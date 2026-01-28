@@ -39,7 +39,7 @@
   },
   "drawing": {
     "title": "Ritfas",
-    "instruction": "Alla spelare ritar på fysiskt papper",
+    "instruction": "Turas om - varje spelare lägger till ett streck på den gemensamma teckningen",
     "round": "Omgång {{current}} av {{total}}",
     "category": "Kategori: {{category}}",
     "nextRound": "Nästa Omgång",
@@ -48,10 +48,10 @@
   },
   "voting": {
     "title": "Röstningsfas",
-    "instruction": "Välj vem du tror är den falska konstnären",
+    "instruction": "Välj vem gruppen tror är den falska konstnären",
     "selectPlayer": "Välj en spelare att rösta på",
-    "noMajority": "Ingen Majoritet / Oavgjort",
-    "submitVote": "Skicka Röst",
+    "tieHint": "Välj flera spelare om det är oavgjort",
+    "submitVote": "Bekräfta Val",
     "voteCount": "{{count}} röst",
     "voteCount_plural": "{{count}} röster",
     "allVoted": "Alla röster inlämnade",
@@ -59,11 +59,8 @@
   },
   "guess": {
     "title": "Falsk Konstnär Ertappad!",
-    "instruction": "Den falska konstnären blev ertappad! Kan de gissa ordet?",
     "fakeArtistIs": "Den falska konstnären är: {{name}}",
-    "enterGuess": "Skriv in din gissning",
-    "submitGuess": "Skicka Gissning",
-    "placeholder": "Skriv ordet du tror det var"
+    "canTheyGuess": "Kan den falska konstnären gissa ordet?"
   },
   "roundResults": {
     "title": "Omgångsresultat",
@@ -97,7 +94,7 @@
     "targetScore": "Målpoäng",
     "targetScoreDesc": "Första spelaren som når denna poäng vinner",
     "drawingRounds": "Ritomgångar",
-    "drawingRoundsDesc": "Antal ritomgångar per tur",
+    "drawingRoundsInfo": "Spelarna bestämmer själva antal ritomgångar (vanligtvis 2)",
     "categories": "Kategorier",
     "categoriesEnabled": "Visa kategorier för spelare",
     "categoriesDisabled": "Kategorier dolda",

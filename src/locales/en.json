@@ -39,7 +39,7 @@
   },
   "drawing": {
     "title": "Drawing Phase",
-    "instruction": "All players draw on physical paper",
+    "instruction": "Take turns - each player adds one line to the shared drawing",
     "round": "Round {{current}} of {{total}}",
     "category": "Category: {{category}}",
     "nextRound": "Next Round",
@@ -48,10 +48,10 @@
   },
   "voting": {
     "title": "Voting Phase",
-    "instruction": "Choose who to accuse as the fake artist",
+    "instruction": "Choose who the group thinks is the fake artist",
     "selectPlayer": "Select a player to vote for",
-    "noMajority": "No Majority / Tie",
-    "submitVote": "Submit Vote",
+    "tieHint": "Select multiple players if there's a tie",
+    "submitVote": "Confirm Choice",
     "voteCount": "{{count}} vote",
     "voteCount_plural": "{{count}} votes",
     "allVoted": "All votes submitted",
@@ -59,11 +59,8 @@
   },
   "guess": {
     "title": "Fake Artist Caught!",
-    "instruction": "The fake artist was caught! Can they guess the word?",
     "fakeArtistIs": "The fake artist is: {{name}}",
-    "enterGuess": "Enter your guess",
-    "submitGuess": "Submit Guess",
-    "placeholder": "Type the word you think it was"
+    "canTheyGuess": "Can the fake artist guess the word?"
   },
   "roundResults": {
     "title": "Round Results",
@@ -97,7 +94,7 @@
     "targetScore": "Target Score",
     "targetScoreDesc": "First player to reach this score wins",
     "drawingRounds": "Drawing Rounds",
-    "drawingRoundsDesc": "Number of drawing rounds per turn",
+    "drawingRoundsInfo": "Players decide together how many drawing rounds to do (usually 2)",
     "categories": "Categories",
     "categoriesEnabled": "Show categories to players",
     "categoriesDisabled": "Categories hidden",

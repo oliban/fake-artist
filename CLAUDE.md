@@ -35,4 +35,4 @@ Full game state must survive app restart/phone death. All data in localStorage:
 - Real artists see: category (if enabled) + word
 - Fake artist sees: category (if enabled) + "You are the Fake Artist!"
 - Scoring: Fake escapes = 2pts to fake; Caught + wrong guess = 1pt each to artists; Caught + correct guess = 1pt to fake
-- Tied votes = fake artist escapes
+- Tied votes: All tied players are named as fake artist. If real fake artist is among tied players = caught; otherwise = escapes
