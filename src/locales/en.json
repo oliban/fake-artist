@@ -118,7 +118,10 @@
   },
   "scoreboard": {
     "title": "Scoreboard",
-    "noPlayers": "No players yet"
+    "noPlayers": "No players yet",
+    "removePlayer": "Remove player",
+    "confirmRemoveTitle": "Remove Player?",
+    "confirmRemoveMessage": "Are you sure you want to remove {{name}}? Their score will be forfeit and they will be removed from the game."
   },
   "common": {
     "next": "Next",

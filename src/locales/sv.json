@@ -118,7 +118,10 @@
   },
   "scoreboard": {
     "title": "Resultattavla",
-    "noPlayers": "Inga spelare ännu"
+    "noPlayers": "Inga spelare ännu",
+    "removePlayer": "Ta bort spelare",
+    "confirmRemoveTitle": "Ta bort spelare?",
+    "confirmRemoveMessage": "Är du säker på att du vill ta bort {{name}}? Deras poäng kommer att förloras och de kommer att tas bort från spelet."
   },
   "common": {
     "next": "Nästa",

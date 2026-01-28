@@ -22,6 +22,7 @@ interface GameContextType {
   resetGame: () => void;
   resetRound: () => void;
   updatePlayerViewedRole: (playerIndex: number, viewed: boolean) => void;
+  removePlayer: (playerName: string) => void;
 }
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
@@ -158,6 +159,67 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
     }));
   };
 
+  const removePlayer = (playerName: string) => {
+    setState((prev) => {
+      // Remove player from players array
+      const newPlayers = prev.players.filter((p) => p.name !== playerName);
+
+      // Remove player's score
+      const newScores = { ...prev.scores };
+      delete newScores[playerName];
+
+      // If the removed player was the fake artist, we need to handle it
+      let newFakeArtistIndex = prev.fakeArtistIndex;
+      if (prev.fakeArtistIndex !== undefined) {
+        const removedPlayerIndex = prev.players.findIndex((p) => p.name === playerName);
+        if (removedPlayerIndex === prev.fakeArtistIndex) {
+          // If the fake artist was removed, reset the round
+          return {
+            ...prev,
+            players: newPlayers,
+            scores: newScores,
+            currentWord: undefined,
+            currentCategory: undefined,
+            fakeArtistIndex: undefined,
+            voteCounts: undefined,
+            fakeArtistGuess: undefined,
+          };
+        } else if (removedPlayerIndex < prev.fakeArtistIndex) {
+          // Adjust fake artist index if a player before them was removed
+          newFakeArtistIndex = prev.fakeArtistIndex - 1;
+        }
+      }
+
+      // Update vote counts if in voting phase
+      let newVoteCounts = prev.voteCounts;
+      if (prev.voteCounts !== undefined) {
+        const removedPlayerIndex = prev.players.findIndex((p) => p.name === playerName);
+        const updatedVoteCounts: Record<number, number> = {};
+
+        Object.entries(prev.voteCounts).forEach(([indexStr, count]) => {
+          const index = parseInt(indexStr, 10);
+          if (index === removedPlayerIndex) {
+            // Skip votes for the removed player
+            return;
+          }
+          // Adjust indices for players after the removed one
+          const newIndex = index > removedPlayerIndex ? index - 1 : index;
+          updatedVoteCounts[newIndex] = count;
+        });
+
+        newVoteCounts = updatedVoteCounts;
+      }
+
+      return {
+        ...prev,
+        players: newPlayers,
+        scores: newScores,
+        fakeArtistIndex: newFakeArtistIndex,
+        voteCounts: newVoteCounts,
+      };
+    });
+  };
+
   const value: GameContextType = {
     state,
     setPlayers,
@@ -177,6 +239,7 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
     resetGame,
     resetRound,
     updatePlayerViewedRole,
+    removePlayer,
   };
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
