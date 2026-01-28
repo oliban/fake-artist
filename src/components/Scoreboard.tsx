@@ -1,0 +1,56 @@
+import React from 'react';
+import { useGame } from '../context/GameContext';
+import { useTranslation } from 'react-i18next';
+import './Scoreboard.css';
+
+export const Scoreboard: React.FC = () => {
+  const { state } = useGame();
+  const { t } = useTranslation();
+
+  // Get players with their scores, sorted by score descending
+  const playersWithScores = state.players.map((player) => ({
+    name: player.name,
+    score: state.scores[player.name] || 0,
+  })).sort((a, b) => b.score - a.score);
+
+  // Find the highest score to determine leader(s)
+  const highestScore = playersWithScores.length > 0 ? playersWithScores[0].score : 0;
+  const hasLeader = highestScore > 0;
+
+  return (
+    <div className="scoreboard">
+      <div className="scoreboard-header">
+        <h3>{t('scoreboard.title')}</h3>
+      </div>
+      <div className="scoreboard-content">
+        {playersWithScores.length === 0 ? (
+          <p className="scoreboard-empty">{t('scoreboard.noPlayers')}</p>
+        ) : (
+          <ul className="scoreboard-list">
+            {playersWithScores.map((player) => {
+              const isLeader = hasLeader && player.score === highestScore;
+              return (
+                <li
+                  key={player.name}
+                  className={`scoreboard-item ${isLeader ? 'leader' : ''}`}
+                >
+                  <div className="scoreboard-player">
+                    {isLeader && (
+                      <span className="leader-icon" aria-label="Leader">
+                        👑
+                      </span>
+                    )}
+                    <span className="player-name">{player.name}</span>
+                  </div>
+                  <span className="player-score">
+                    {player.score}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+};
