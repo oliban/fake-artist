@@ -7,6 +7,7 @@ import { StatisticsScreen } from './components/StatisticsScreen';
 import { RoleReveal } from './components/RoleReveal';
 import { DrawingPhase } from './components/DrawingPhase';
 import { VoteEntry } from './components/VoteEntry';
+import { GuessPhase } from './components/GuessPhase';
 import './App.css';
 
 function App() {
@@ -42,6 +43,14 @@ function App() {
     return (
       <Layout>
         <VoteEntry />
+      </Layout>
+    );
+  }
+
+  if (state.phase === 'guess') {
+    return (
+      <Layout>
+        <GuessPhase />
       </Layout>
     );
   }
