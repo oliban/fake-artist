@@ -106,11 +106,13 @@
   "statistics": {
     "title": "Statistics",
     "gamesPlayed": "Games Played",
-    "totalRounds": "Total Rounds",
-    "winRate": "Win Rate",
-    "fakeArtistRate": "Times as Fake Artist",
-    "noStats": "No statistics available yet",
-    "playerStats": "Player Statistics"
+    "wins": "Wins",
+    "successRate": "Win Rate",
+    "fakeArtist": "Times as Fake Artist",
+    "fakeSuccessRate": "Fake Artist Success Rate",
+    "accusations": "Correct Accusations",
+    "accuracy": "Accusation Accuracy",
+    "noData": "No statistics available yet"
   },
   "scoreboard": {
     "title": "Scoreboard",
