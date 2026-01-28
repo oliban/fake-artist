@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useGame } from '../context/GameContext';
 import { useTranslation } from 'react-i18next';
 import './Scoreboard.css';
 
 export const Scoreboard: React.FC = () => {
-  const { state } = useGame();
+  const { state, removePlayer } = useGame();
   const { t } = useTranslation();
+  const [confirmingRemove, setConfirmingRemove] = useState<string | null>(null);
 
   // Get players with their scores, sorted by score descending
   const playersWithScores = state.players.map((player) => ({
@@ -16,6 +17,27 @@ export const Scoreboard: React.FC = () => {
   // Find the highest score to determine leader(s)
   const highestScore = playersWithScores.length > 0 ? playersWithScores[0].score : 0;
   const hasLeader = highestScore > 0;
+
+  // Show remove buttons only when game is active (not in setup phase)
+  const canRemovePlayers = state.phase !== 'setup' && state.players.length > 3;
+
+  const handleRemoveClick = (playerName: string) => {
+    if (state.players.length <= 3) {
+      return;
+    }
+    setConfirmingRemove(playerName);
+  };
+
+  const handleConfirmRemove = () => {
+    if (confirmingRemove) {
+      removePlayer(confirmingRemove);
+      setConfirmingRemove(null);
+    }
+  };
+
+  const handleCancelRemove = () => {
+    setConfirmingRemove(null);
+  };
 
   return (
     <div className="scoreboard">
@@ -42,15 +64,49 @@ export const Scoreboard: React.FC = () => {
                     )}
                     <span className="player-name">{player.name}</span>
                   </div>
-                  <span className="player-score">
-                    {player.score}
-                  </span>
+                  <div className="scoreboard-actions">
+                    <span className="player-score">
+                      {player.score}
+                    </span>
+                    {canRemovePlayers && (
+                      <button
+                        className="remove-player-btn"
+                        onClick={() => handleRemoveClick(player.name)}
+                        aria-label={t('scoreboard.removePlayer')}
+                        title={t('scoreboard.removePlayer')}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
                 </li>
               );
             })}
           </ul>
         )}
       </div>
+      {confirmingRemove && (
+        <div className="remove-confirmation-overlay">
+          <div className="remove-confirmation-dialog">
+            <h4>{t('scoreboard.confirmRemoveTitle')}</h4>
+            <p>{t('scoreboard.confirmRemoveMessage', { name: confirmingRemove })}</p>
+            <div className="remove-confirmation-actions">
+              <button
+                className="btn btn-secondary"
+                onClick={handleCancelRemove}
+              >
+                {t('common.cancel')}
+              </button>
+              <button
+                className="btn btn-danger"
+                onClick={handleConfirmRemove}
+              >
+                {t('common.confirm')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
