@@ -13,6 +13,7 @@ export const RoleReveal: React.FC = () => {
     setCurrentWord,
     setCurrentCategory,
     setFakeArtistIndex,
+    setStartingPlayerIndex,
     updatePlayerViewedRole,
     setPhase,
     addRecentlyUsedWord,
@@ -20,7 +21,7 @@ export const RoleReveal: React.FC = () => {
   const { t } = useTranslation();
   const [revealedPlayerIndex, setRevealedPlayerIndex] = useState<number | null>(null);
 
-  // Initialize word, category, and fake artist on mount
+  // Initialize word, category, fake artist, and starting player on mount
   useEffect(() => {
     // Only initialize if not already set
     if (state.currentWord === undefined || state.fakeArtistIndex === undefined) {
@@ -36,6 +37,14 @@ export const RoleReveal: React.FC = () => {
       // Select random fake artist
       const randomFakeIndex = Math.floor(Math.random() * state.players.length);
       setFakeArtistIndex(randomFakeIndex);
+
+      // Select random starting player
+      const randomStartIndex = Math.floor(Math.random() * state.players.length);
+      setStartingPlayerIndex(randomStartIndex);
+    } else if (state.startingPlayerIndex === undefined) {
+      // Backfill starting player for games that were started before this feature
+      const randomStartIndex = Math.floor(Math.random() * state.players.length);
+      setStartingPlayerIndex(randomStartIndex);
     }
   }, []); // Empty dependency array - only run on mount
 

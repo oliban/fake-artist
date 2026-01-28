@@ -40,6 +40,7 @@
   "drawing": {
     "title": "Ritfas",
     "instruction": "Turas om - varje spelare lägger till ett streck på den gemensamma teckningen",
+    "startingPlayer": "{{name}} börjar rita",
     "round": "Omgång {{current}} av {{total}}",
     "category": "Kategori: {{category}}",
     "nextRound": "Nästa Omgång",

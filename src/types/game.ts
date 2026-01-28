@@ -31,6 +31,7 @@ export interface GameState {
   currentWord?: string;
   currentCategory?: string;
   fakeArtistIndex?: number;
+  startingPlayerIndex?: number;
   voteCounts?: Record<number, number>; // playerIndex -> vote count
   fakeArtistGuess?: string; // The word guessed by fake artist
 }

@@ -17,6 +17,7 @@ interface GameContextType {
   setCurrentWord: (word?: string) => void;
   setCurrentCategory: (category?: string) => void;
   setFakeArtistIndex: (index?: number) => void;
+  setStartingPlayerIndex: (index?: number) => void;
   setVoteCounts: (counts?: Record<number, number>) => void;
   setFakeArtistGuess: (guess?: string) => void;
   resetGame: () => void;
@@ -122,6 +123,10 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
     setState((prev) => ({ ...prev, fakeArtistIndex }));
   };
 
+  const setStartingPlayerIndex = (startingPlayerIndex?: number) => {
+    setState((prev) => ({ ...prev, startingPlayerIndex }));
+  };
+
   const setVoteCounts = (voteCounts?: Record<number, number>) => {
     setState((prev) => ({ ...prev, voteCounts }));
   };
@@ -144,6 +149,7 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
       currentWord: undefined,
       currentCategory: undefined,
       fakeArtistIndex: undefined,
+      startingPlayerIndex: undefined,
       voteCounts: undefined,
       fakeArtistGuess: undefined,
       players: prev.players.map((p) => ({ ...p, hasViewedRole: false })),
@@ -234,6 +240,7 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
     setCurrentWord,
     setCurrentCategory,
     setFakeArtistIndex,
+    setStartingPlayerIndex,
     setVoteCounts,
     setFakeArtistGuess,
     resetGame,

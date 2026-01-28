@@ -1,11 +1,19 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useGame } from '../context/GameContext';
 import { useTranslation } from 'react-i18next';
 import './DrawingPhase.css';
 
 export const DrawingPhase: React.FC = () => {
-  const { state, setPhase, resetRound } = useGame();
+  const { state, setPhase, resetRound, setStartingPlayerIndex } = useGame();
   const { t } = useTranslation();
+
+  // Backfill starting player for games that were started before this feature
+  useEffect(() => {
+    if (state.startingPlayerIndex === undefined && state.players.length > 0) {
+      const randomStartIndex = Math.floor(Math.random() * state.players.length);
+      setStartingPlayerIndex(randomStartIndex);
+    }
+  }, []);
 
   const handleDoneDrawing = () => {
     setPhase('voting');
@@ -16,9 +24,6 @@ export const DrawingPhase: React.FC = () => {
     resetRound();
     setPhase('roleReveal');
   };
-
-  const currentDrawingRound = 1; // For now, always show round 1 (multi-round drawing is future enhancement)
-  const totalDrawingRounds = state.settings.drawingRounds;
 
   return (
     <div className="drawing-phase">
@@ -32,15 +37,17 @@ export const DrawingPhase: React.FC = () => {
         <div className="drawing-instructions">
           <p className="instruction-text">{t('drawing.instruction')}</p>
 
+          {state.startingPlayerIndex !== undefined && (
+            <p className="starting-player">
+              {t('drawing.startingPlayer', { name: state.players[state.startingPlayerIndex].name })}
+            </p>
+          )}
+
           {state.settings.categoriesEnabled && state.currentCategory && (
             <div className="category-hint">
               {t('drawing.category', { category: state.currentCategory })}
             </div>
           )}
-
-          <div className="drawing-round-info">
-            {t('drawing.round', { current: currentDrawingRound, total: totalDrawingRounds })}
-          </div>
         </div>
 
         <div className="drawing-phase-actions">
