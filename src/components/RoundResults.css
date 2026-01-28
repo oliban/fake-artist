@@ -1,0 +1,339 @@
+.round-results {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  animation: fadeIn var(--transition-base);
+}
+
+.round-results h1 {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.round-indicator {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.results-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-2xl);
+}
+
+.outcome-message {
+  text-align: center;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  animation: slideDown 0.5s ease;
+}
+
+.outcome-message.fake-escaped {
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(255, 160, 122, 0.1) 100%);
+  border: 3px solid var(--color-primary);
+}
+
+.outcome-message.fake-caught {
+  background: linear-gradient(135deg, rgba(107, 207, 127, 0.1) 0%, rgba(90, 184, 111, 0.1) 100%);
+  border: 3px solid var(--color-success);
+}
+
+.outcome-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+  animation: bounce 1s ease;
+}
+
+.outcome-message h2 {
+  font-size: 2rem;
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.guess-result {
+  margin-top: var(--spacing-md);
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  animation: slideUp 0.5s ease 0.3s backwards;
+}
+
+.guess-result.correct {
+  color: var(--color-success);
+  background: rgba(107, 207, 127, 0.2);
+}
+
+.guess-result.wrong {
+  color: var(--color-primary);
+  background: rgba(255, 107, 157, 0.2);
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-bg-main);
+  border-radius: var(--radius-md);
+  animation: slideUp 0.5s ease 0.2s backwards;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.info-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.info-value.word {
+  color: var(--color-primary);
+  font-size: 1.8rem;
+}
+
+.info-value.fake-name {
+  color: var(--color-secondary);
+}
+
+.scoring-explanation {
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.05) 0%, rgba(255, 160, 122, 0.05) 100%);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-primary);
+  animation: slideUp 0.5s ease 0.4s backwards;
+}
+
+.scoring-explanation h3 {
+  font-size: 1.3rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.score-item {
+  padding: var(--spacing-sm) 0;
+}
+
+.score-description {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.current-scores {
+  padding: var(--spacing-lg);
+  background: var(--color-bg-main);
+  border-radius: var(--radius-md);
+  animation: slideUp 0.5s ease 0.6s backwards;
+}
+
+.current-scores h3 {
+  font-size: 1.3rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.scores-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-border);
+  transition: all var(--transition-base);
+}
+
+.score-row:hover {
+  transform: translateX(4px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.score-row:first-child {
+  border-color: var(--color-accent);
+  background: linear-gradient(135deg, rgba(255, 217, 61, 0.1) 0%, rgba(255, 217, 61, 0.05) 100%);
+}
+
+.player-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.player-score {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(255, 160, 122, 0.1) 100%);
+  border-radius: var(--radius-full);
+  min-width: 50px;
+  text-align: center;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  animation: slideUp 0.5s ease 0.8s backwards;
+}
+
+.primary-button {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: var(--color-text-white);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  min-width: 200px;
+}
+
+.primary-button:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.primary-button:active {
+  transform: translateY(-2px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .round-results {
+    padding: var(--spacing-sm);
+  }
+
+  .results-card {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+  }
+
+  .outcome-icon {
+    font-size: 3rem;
+  }
+
+  .outcome-message h2 {
+    font-size: 1.5rem;
+  }
+
+  .guess-result {
+    font-size: 1.2rem;
+  }
+
+  .info-value {
+    font-size: 1.1rem;
+  }
+
+  .info-value.word {
+    font-size: 1.5rem;
+  }
+
+  .score-description {
+    font-size: 1rem;
+  }
+
+  .player-name {
+    font-size: 1rem;
+  }
+
+  .player-score {
+    font-size: 1.1rem;
+  }
+
+  .primary-button {
+    font-size: 1.1rem;
+    padding: var(--spacing-md) var(--spacing-xl);
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .results-card {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .outcome-message {
+    padding: var(--spacing-lg);
+  }
+
+  .outcome-icon {
+    font-size: 2.5rem;
+  }
+
+  .outcome-message h2 {
+    font-size: 1.3rem;
+  }
+
+  .guess-result {
+    font-size: 1.1rem;
+    padding: var(--spacing-sm);
+  }
+
+  .game-info,
+  .scoring-explanation,
+  .current-scores {
+    padding: var(--spacing-md);
+  }
+
+  .info-value {
+    font-size: 1rem;
+  }
+
+  .info-value.word {
+    font-size: 1.3rem;
+  }
+
+  .score-description {
+    font-size: 0.95rem;
+  }
+
+  .score-row {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .player-name {
+    font-size: 0.95rem;
+  }
+
+  .player-score {
+    font-size: 1rem;
+  }
+
+  .primary-button {
+    font-size: 1rem;
+    padding: var(--spacing-md) var(--spacing-lg);
+    min-width: 160px;
+  }
+}

@@ -8,6 +8,7 @@ import { RoleReveal } from './components/RoleReveal';
 import { DrawingPhase } from './components/DrawingPhase';
 import { VoteEntry } from './components/VoteEntry';
 import { GuessPhase } from './components/GuessPhase';
+import { RoundResults } from './components/RoundResults';
 import './App.css';
 
 function App() {
@@ -51,6 +52,14 @@ function App() {
     return (
       <Layout>
         <GuessPhase />
+      </Layout>
+    );
+  }
+
+  if (state.phase === 'roundResults') {
+    return (
+      <Layout>
+        <RoundResults />
       </Layout>
     );
   }
