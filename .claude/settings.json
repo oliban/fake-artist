@@ -1,0 +1,9 @@
+{
+  "skills": {
+    "imports": [
+      {
+        "source": "coordinator-skills/skills"
+      }
+    ]
+  }
+}

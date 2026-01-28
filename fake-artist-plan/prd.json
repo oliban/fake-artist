@@ -1,0 +1,286 @@
+{
+  "project": "fake-artist",
+  "branchName": "feature/fake-artist-game",
+  "description": "Web adaptation of 'A Fake Artist Goes to New York' party game. The app replaces the Question Master role - handles role assignment, word selection, voting, and scoring while players draw on physical paper.",
+  "config": {
+    "testing": {
+      "mode": "browser",
+      "skill": "/test-fake-artist",
+      "devServerUrl": "http://localhost:5173",
+      "devServerCommand": "npm run dev"
+    },
+    "build": {
+      "command": "npm run build",
+      "lintCommand": "npm run lint",
+      "testCommand": "npm test"
+    }
+  },
+  "userStories": [
+    {
+      "id": "BP-001",
+      "title": "Project Setup with Vite + React",
+      "description": "Initialize React project with Vite. Set up project structure, TypeScript (optional), and basic dependencies. Configure for PWA support.",
+      "acceptanceCriteria": [
+        "package.json exists with react and vite dependencies",
+        "npm run dev starts dev server at localhost:5173",
+        "npm run build completes without errors",
+        "src/App.tsx or src/App.jsx exists with basic component"
+      ],
+      "priority": 1,
+      "passes": false,
+      "blockedBy": [],
+      "isBasePlate": true
+    },
+    {
+      "id": "BP-002",
+      "title": "Core State Management and localStorage",
+      "description": "Implement game state management with React Context or similar. All state persisted to localStorage. State includes: players, scores, current round, game phase, settings, recently used words.",
+      "acceptanceCriteria": [
+        "GameContext or state store exists",
+        "State persists to localStorage on every change",
+        "State restores from localStorage on app load",
+        "State includes: players, scores, currentRound, phase, settings"
+      ],
+      "priority": 2,
+      "passes": false,
+      "blockedBy": ["BP-001"],
+      "isBasePlate": true
+    },
+    {
+      "id": "BP-003",
+      "title": "Word Lists (Swedish and English)",
+      "description": "Create word lists with ~1000 words each for Swedish and English. Words organized by categories. Lists are culturally distinct, not direct translations.",
+      "acceptanceCriteria": [
+        "src/data/words-en.json exists with 500+ English words",
+        "src/data/words-sv.json exists with 500+ Swedish words",
+        "Each word has a category property",
+        "Word selection function avoids recent repeats"
+      ],
+      "priority": 3,
+      "passes": false,
+      "blockedBy": ["BP-001"],
+      "isBasePlate": true
+    },
+    {
+      "id": "BP-004",
+      "title": "Internationalization Setup",
+      "description": "Set up i18n for Swedish (sv) and English (en). UI language and word list are linked - switching language changes both. All UI text, error messages, button labels translated.",
+      "acceptanceCriteria": [
+        "i18n system configured (react-i18next or similar)",
+        "src/locales/en.json and src/locales/sv.json exist",
+        "Language switch changes both UI text and word list",
+        "All visible UI strings use translation keys"
+      ],
+      "priority": 4,
+      "passes": false,
+      "blockedBy": ["BP-001"],
+      "isBasePlate": true
+    },
+    {
+      "id": "BP-005",
+      "title": "Visual Theme and Scoreboard Component",
+      "description": "Implement playful, colorful visual theme with bright colors, rounded corners, fun animations. Create always-visible scoreboard showing all players, scores, and leader indicator.",
+      "acceptanceCriteria": [
+        "CSS/styles implement colorful party game aesthetic",
+        "Scoreboard component shows all player names and scores",
+        "Current leader is visually indicated",
+        "Scoreboard visible on all game screens"
+      ],
+      "priority": 5,
+      "passes": false,
+      "blockedBy": ["BP-002"],
+      "isBasePlate": true
+    },
+    {
+      "id": "PAR-001",
+      "title": "Home/Start Screen",
+      "description": "Create home screen with options: New Game, Continue Game (if saved game exists), View Statistics. Styled with party game aesthetic.",
+      "acceptanceCriteria": [
+        "Home screen renders at app root",
+        "New Game button navigates to player setup",
+        "Continue Game button appears only if saved game exists",
+        "View Statistics button navigates to stats screen"
+      ],
+      "priority": 6,
+      "passes": false,
+      "blockedBy": ["BP-005"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-002",
+      "title": "Player Setup Screen",
+      "description": "Screen to add/remove player names (3-12 players). Names are case-sensitive for statistics matching. Validate player count before proceeding.",
+      "acceptanceCriteria": [
+        "Can add player names via input field",
+        "Can remove players from list",
+        "Enforces 3-12 player count limit",
+        "Duplicate names allowed (same player for stats)",
+        "Players saved to game state"
+      ],
+      "priority": 6,
+      "passes": false,
+      "blockedBy": ["BP-005"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-003",
+      "title": "Game Settings Screen",
+      "description": "Configure game settings: target score (3-10), drawing rounds per round (1-3), categories on/off, language (Swedish/English).",
+      "acceptanceCriteria": [
+        "Target score selector (3-10 range)",
+        "Drawing rounds selector (1-3)",
+        "Categories toggle switch",
+        "Language dropdown (Swedish/English)",
+        "Settings saved to game state",
+        "Start game button proceeds to role reveal"
+      ],
+      "priority": 6,
+      "passes": false,
+      "blockedBy": ["BP-005", "BP-004"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-004",
+      "title": "Role Reveal Screen",
+      "description": "Display all player names. Players tap their name to reveal role. Checkmark/color change after viewing. Real artist sees category (if enabled) + word. Fake artist sees category (if enabled) + 'You are the Fake Artist!'. Tap to reveal, tap again to hide.",
+      "acceptanceCriteria": [
+        "All player names displayed as tappable items",
+        "Tapping name reveals role information",
+        "Real artist sees word (and category if enabled)",
+        "Fake artist sees 'You are the Fake Artist!' (and category if enabled)",
+        "Checkmark appears after player views role",
+        "Can tap to hide revealed role",
+        "Proceed button enabled when all have viewed"
+      ],
+      "priority": 7,
+      "passes": false,
+      "blockedBy": ["BP-003", "PAR-002"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-005",
+      "title": "Drawing Phase Screen",
+      "description": "Simple screen showing drawing instructions and 'Done Drawing' button. Indicates how many drawing rounds remain. Skip word button for accidental reveals.",
+      "acceptanceCriteria": [
+        "Shows 'Drawing in progress' message",
+        "Displays current drawing round number",
+        "Done Drawing button proceeds to vote entry",
+        "Skip Word button restarts round without scoring"
+      ],
+      "priority": 7,
+      "passes": false,
+      "blockedBy": ["PAR-004"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-006",
+      "title": "Vote Entry Screen",
+      "description": "Screen to record voting results. Show all player names to select who was accused. Include 'No Majority/Tie' option. Tied votes = fake artist escapes.",
+      "acceptanceCriteria": [
+        "All player names shown as selectable options",
+        "No Majority/Tie option available",
+        "Selected player highlighted",
+        "Submit vote button proceeds to resolution"
+      ],
+      "priority": 7,
+      "passes": false,
+      "blockedBy": ["PAR-005"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-007",
+      "title": "Guess Phase and Word Reveal",
+      "description": "When fake artist caught, show guess phase. Dramatic word reveal with countdown/suspense animation. Buttons to mark guess as correct/incorrect.",
+      "acceptanceCriteria": [
+        "Shows 'Fake artist caught!' message when applicable",
+        "Dramatic countdown animation before word reveal",
+        "Word appears large with animation",
+        "Correct/Incorrect guess buttons appear for caught fake artist",
+        "Proceeds to round results after resolution"
+      ],
+      "priority": 8,
+      "passes": false,
+      "blockedBy": ["PAR-006"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-008",
+      "title": "Round Results Screen",
+      "description": "Show points awarded this round based on scoring rules: Fake escapes = 2pts to fake; Caught + wrong guess = 1pt each to artists; Caught + correct guess = 1pt to fake. Show running scores.",
+      "acceptanceCriteria": [
+        "Shows outcome message (who won/lost)",
+        "Points awarded displayed correctly per rules",
+        "Running scores shown for all players",
+        "Next Round button (or End Game if winner)"
+      ],
+      "priority": 8,
+      "passes": false,
+      "blockedBy": ["PAR-007"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-009",
+      "title": "Game End Screen",
+      "description": "Display final statistics and winner celebration. Show detailed stats for the game. Option to start new game with same players.",
+      "acceptanceCriteria": [
+        "Winner celebration/animation displayed",
+        "Final scores shown for all players",
+        "Game statistics summary shown",
+        "New Game button available",
+        "Return to Home button available"
+      ],
+      "priority": 9,
+      "passes": false,
+      "blockedBy": ["PAR-008"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-010",
+      "title": "Statistics Screen",
+      "description": "All-time player statistics tracked by exact name match. Show: total games, wins, times as fake artist, fake artist success rate, times correctly accused, accusation accuracy.",
+      "acceptanceCriteria": [
+        "Statistics persist across game sessions",
+        "Shows games played per player",
+        "Shows wins per player",
+        "Shows fake artist stats (times as, success rate)",
+        "Shows voting stats (correct accusations, accuracy)",
+        "Players matched by case-sensitive name"
+      ],
+      "priority": 6,
+      "passes": false,
+      "blockedBy": ["BP-002"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-011",
+      "title": "PWA Configuration",
+      "description": "Configure as Progressive Web App with service worker for offline support. Manifest for installability. App works completely offline after first load.",
+      "acceptanceCriteria": [
+        "manifest.json configured with app name and icons",
+        "Service worker registered and caches assets",
+        "App installable to home screen",
+        "App functions offline after initial load",
+        "Appropriate PWA meta tags in HTML"
+      ],
+      "priority": 6,
+      "passes": false,
+      "blockedBy": ["BP-001"],
+      "isBasePlate": false
+    },
+    {
+      "id": "PAR-012",
+      "title": "Player Dropout Handling",
+      "description": "Allow removing a player mid-game. Removed player's score is forfeit. Game continues with remaining players (minimum 3).",
+      "acceptanceCriteria": [
+        "Can remove player during game",
+        "Removed player's score no longer displayed",
+        "Game state updates correctly",
+        "Cannot remove if would leave fewer than 3 players"
+      ],
+      "priority": 9,
+      "passes": false,
+      "blockedBy": ["PAR-008"],
+      "isBasePlate": false
+    }
+  ]
+}

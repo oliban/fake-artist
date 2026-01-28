@@ -1,0 +1,3 @@
+[submodule "coordinator-skills"]
+	path = coordinator-skills
+	url = https://github.com/oliban/coordinator-skills
