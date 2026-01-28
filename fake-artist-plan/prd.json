@@ -275,7 +275,7 @@
         "Players matched by case-sensitive name"
       ],
       "priority": 6,
-      "passes": false,
+      "passes": true,
       "blockedBy": [
         "BP-002"
       ],
