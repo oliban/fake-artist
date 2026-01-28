@@ -1,14 +1,18 @@
+import { useState } from 'react';
 import { useGame } from './context/GameContext';
 import { useTranslation } from 'react-i18next';
 import { useLanguageSync } from './hooks/useLanguageSync';
 import { Layout } from './components/Layout';
 import { PlayerSetup } from './components/PlayerSetup';
+import { StatisticsScreen } from './components/StatisticsScreen';
+import { recordGameResult } from './utils/statistics';
 import './App.css';
 
 function App() {
   const { state, setPhase, updateSettings, resetGame, setPlayers, updateScore } = useGame();
   const { t } = useTranslation();
   useLanguageSync(); // Sync i18next with GameContext language
+  const [showStatistics, setShowStatistics] = useState(false);
 
   // Add demo players with scores to showcase scoreboard
   const addDemoData = () => {
@@ -26,7 +30,24 @@ function App() {
     setPhase('roleReveal');
   };
 
+  // Add demo statistics data
+  const addDemoStatistics = () => {
+    const playerNames = ['Alice', 'Bob', 'Charlie', 'Diana'];
+    recordGameResult({ playerNames, fakeArtistName: 'Alice', fakeArtistEscaped: true, fakeArtistGuessedCorrectly: false, winner: 'Alice', votesPerPlayer: { 'Bob': 'Charlie', 'Charlie': 'Diana', 'Diana': 'Bob' } });
+    recordGameResult({ playerNames, fakeArtistName: 'Bob', fakeArtistEscaped: false, fakeArtistGuessedCorrectly: true, winner: 'Bob', votesPerPlayer: { 'Alice': 'Bob', 'Charlie': 'Bob', 'Diana': 'Bob' } });
+    recordGameResult({ playerNames, fakeArtistName: 'Charlie', fakeArtistEscaped: false, fakeArtistGuessedCorrectly: false, winner: ['Alice', 'Bob', 'Diana'], votesPerPlayer: { 'Alice': 'Charlie', 'Bob': 'Charlie', 'Diana': 'Charlie' } });
+    alert('Demo statistics data added!');
+  };
+
   // Render appropriate component based on game phase
+  if (showStatistics) {
+    return (
+      <Layout>
+        <StatisticsScreen onBack={() => setShowStatistics(false)} />
+      </Layout>
+    );
+  }
+
   if (state.phase === 'setup') {
     return (
       <Layout>
@@ -60,6 +81,12 @@ function App() {
             </button>
             <button onClick={resetGame}>
               {t('home.newGame')}
+            </button>
+            <button className="secondary" onClick={() => setShowStatistics(true)}>
+              {t('home.statistics')}
+            </button>
+            <button className="success" onClick={addDemoStatistics}>
+              Add Demo Statistics
             </button>
           </div>
 

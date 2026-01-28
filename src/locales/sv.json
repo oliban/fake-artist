@@ -106,11 +106,13 @@
   "statistics": {
     "title": "Statistik",
     "gamesPlayed": "Spelade Spel",
-    "totalRounds": "Totala Omgångar",
-    "winRate": "Vinstandel",
-    "fakeArtistRate": "Gånger som Falsk Konstnär",
-    "noStats": "Ingen statistik tillgänglig ännu",
-    "playerStats": "Spelarstatistik"
+    "wins": "Vinster",
+    "successRate": "Vinstandel",
+    "fakeArtist": "Gånger som Falsk Konstnär",
+    "fakeSuccessRate": "Falsk Konstnär Framgångsgrad",
+    "accusations": "Korrekta Anklagelser",
+    "accuracy": "Anklagelsenoggrannhet",
+    "noData": "Ingen statistik tillgänglig ännu"
   },
   "scoreboard": {
     "title": "Resultattavla",

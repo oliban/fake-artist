@@ -27,7 +27,7 @@
         "src/App.tsx or src/App.jsx exists with basic component"
       ],
       "priority": 1,
-      "passes": false,
+      "passes": true,
       "blockedBy": [],
       "isBasePlate": true
     },
@@ -42,8 +42,10 @@
         "State includes: players, scores, currentRound, phase, settings"
       ],
       "priority": 2,
-      "passes": false,
-      "blockedBy": ["BP-001"],
+      "passes": true,
+      "blockedBy": [
+        "BP-001"
+      ],
       "isBasePlate": true
     },
     {
@@ -57,8 +59,10 @@
         "Word selection function avoids recent repeats"
       ],
       "priority": 3,
-      "passes": false,
-      "blockedBy": ["BP-001"],
+      "passes": true,
+      "blockedBy": [
+        "BP-001"
+      ],
       "isBasePlate": true
     },
     {
@@ -72,8 +76,10 @@
         "All visible UI strings use translation keys"
       ],
       "priority": 4,
-      "passes": false,
-      "blockedBy": ["BP-001"],
+      "passes": true,
+      "blockedBy": [
+        "BP-001"
+      ],
       "isBasePlate": true
     },
     {
@@ -87,8 +93,10 @@
         "Scoreboard visible on all game screens"
       ],
       "priority": 5,
-      "passes": false,
-      "blockedBy": ["BP-002"],
+      "passes": true,
+      "blockedBy": [
+        "BP-002"
+      ],
       "isBasePlate": true
     },
     {
@@ -103,7 +111,9 @@
       ],
       "priority": 6,
       "passes": false,
-      "blockedBy": ["BP-005"],
+      "blockedBy": [
+        "BP-005"
+      ],
       "isBasePlate": false
     },
     {
@@ -118,8 +128,10 @@
         "Players saved to game state"
       ],
       "priority": 6,
-      "passes": false,
-      "blockedBy": ["BP-005"],
+      "passes": true,
+      "blockedBy": [
+        "BP-005"
+      ],
       "isBasePlate": false
     },
     {
@@ -135,8 +147,11 @@
         "Start game button proceeds to role reveal"
       ],
       "priority": 6,
-      "passes": false,
-      "blockedBy": ["BP-005", "BP-004"],
+      "passes": true,
+      "blockedBy": [
+        "BP-005",
+        "BP-004"
+      ],
       "isBasePlate": false
     },
     {
@@ -154,7 +169,10 @@
       ],
       "priority": 7,
       "passes": false,
-      "blockedBy": ["BP-003", "PAR-002"],
+      "blockedBy": [
+        "BP-003",
+        "PAR-002"
+      ],
       "isBasePlate": false
     },
     {
@@ -169,7 +187,9 @@
       ],
       "priority": 7,
       "passes": false,
-      "blockedBy": ["PAR-004"],
+      "blockedBy": [
+        "PAR-004"
+      ],
       "isBasePlate": false
     },
     {
@@ -184,7 +204,9 @@
       ],
       "priority": 7,
       "passes": false,
-      "blockedBy": ["PAR-005"],
+      "blockedBy": [
+        "PAR-005"
+      ],
       "isBasePlate": false
     },
     {
@@ -200,7 +222,9 @@
       ],
       "priority": 8,
       "passes": false,
-      "blockedBy": ["PAR-006"],
+      "blockedBy": [
+        "PAR-006"
+      ],
       "isBasePlate": false
     },
     {
@@ -215,7 +239,9 @@
       ],
       "priority": 8,
       "passes": false,
-      "blockedBy": ["PAR-007"],
+      "blockedBy": [
+        "PAR-007"
+      ],
       "isBasePlate": false
     },
     {
@@ -231,7 +257,9 @@
       ],
       "priority": 9,
       "passes": false,
-      "blockedBy": ["PAR-008"],
+      "blockedBy": [
+        "PAR-008"
+      ],
       "isBasePlate": false
     },
     {
@@ -248,7 +276,9 @@
       ],
       "priority": 6,
       "passes": false,
-      "blockedBy": ["BP-002"],
+      "blockedBy": [
+        "BP-002"
+      ],
       "isBasePlate": false
     },
     {
@@ -263,8 +293,10 @@
         "Appropriate PWA meta tags in HTML"
       ],
       "priority": 6,
-      "passes": false,
-      "blockedBy": ["BP-001"],
+      "passes": true,
+      "blockedBy": [
+        "BP-001"
+      ],
       "isBasePlate": false
     },
     {
@@ -279,7 +311,9 @@
       ],
       "priority": 9,
       "passes": false,
-      "blockedBy": ["PAR-008"],
+      "blockedBy": [
+        "PAR-008"
+      ],
       "isBasePlate": false
     }
   ]

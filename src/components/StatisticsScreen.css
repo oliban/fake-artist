@@ -1,0 +1,214 @@
+.statistics-screen {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  animation: fadeIn var(--transition-base);
+}
+
+.statistics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.statistics-header h1 {
+  margin: 0;
+}
+
+.back-button {
+  min-width: 120px;
+}
+
+.statistics-empty {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+  animation: slideUp var(--transition-base);
+}
+
+.statistics-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: var(--spacing-lg);
+  animation: slideUp var(--transition-base);
+}
+
+.statistics-card {
+  animation: slideUp var(--transition-base);
+  transition: all var(--transition-base);
+}
+
+.statistics-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--color-border);
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.player-name {
+  margin: 0;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.player-games {
+  background: linear-gradient(135deg, var(--color-info) 0%, var(--color-blue) 100%);
+  color: var(--color-text-white);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 245, 247, 0.5) 100%);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  border: 2px solid transparent;
+}
+
+.stat-item:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 245, 247, 0.9) 100%);
+  border-color: var(--color-border);
+  transform: scale(1.05);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Color variants for stat values */
+.stat-value.primary {
+  color: var(--color-primary);
+}
+
+.stat-value.secondary {
+  color: var(--color-secondary);
+}
+
+.stat-value.accent {
+  color: var(--color-accent);
+}
+
+.stat-value.success {
+  color: var(--color-success);
+}
+
+.stat-value.info {
+  color: var(--color-info);
+}
+
+.stat-value.purple {
+  color: var(--color-purple);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .statistics-content {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .statistics-screen {
+    padding: var(--spacing-md);
+  }
+
+  .statistics-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .statistics-header h1 {
+    text-align: center;
+  }
+
+  .back-button {
+    width: 100%;
+  }
+
+  .statistics-content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .player-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .player-name {
+    font-size: 1.25rem;
+  }
+
+  .stats-grid {
+    gap: var(--spacing-sm);
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .statistics-card {
+    padding: var(--spacing-lg);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+  }
+
+  .stat-value {
+    font-size: 1.75rem;
+  }
+
+  .player-games {
+    font-size: 0.8rem;
+  }
+}
