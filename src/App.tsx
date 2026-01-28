@@ -5,6 +5,7 @@ import { Layout } from './components/Layout';
 import { HomeScreen } from './components/HomeScreen';
 import { PlayerSetup } from './components/PlayerSetup';
 import { StatisticsScreen } from './components/StatisticsScreen';
+import { GameSettings } from './components/GameSettings';
 import { RoleReveal } from './components/RoleReveal';
 import { DrawingPhase } from './components/DrawingPhase';
 import { VoteEntry } from './components/VoteEntry';
@@ -22,6 +23,14 @@ function App() {
     return (
       <Layout>
         <StatisticsScreen onBack={() => setShowStatistics(false)} />
+      </Layout>
+    );
+  }
+
+  if (state.phase === 'gameSettings') {
+    return (
+      <Layout>
+        <GameSettings />
       </Layout>
     );
   }

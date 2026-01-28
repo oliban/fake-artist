@@ -58,9 +58,8 @@ export const PlayerSetup: React.FC = () => {
       return;
     }
 
-    // Move to the next phase (game settings or role reveal)
-    // Based on the context, moving to 'roleReveal' for now
-    setPhase('roleReveal');
+    // Move to game settings phase
+    setPhase('gameSettings');
   };
 
   const canStartGame = state.players.length >= MIN_PLAYERS;
