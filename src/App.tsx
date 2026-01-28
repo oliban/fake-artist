@@ -3,6 +3,7 @@ import { useGame } from './context/GameContext';
 import { useLanguageSync } from './hooks/useLanguageSync';
 import { Layout } from './components/Layout';
 import { HomeScreen } from './components/HomeScreen';
+import { PlayerSetup } from './components/PlayerSetup';
 import { StatisticsScreen } from './components/StatisticsScreen';
 import { RoleReveal } from './components/RoleReveal';
 import { DrawingPhase } from './components/DrawingPhase';
@@ -76,7 +77,11 @@ function App() {
   return (
     <Layout>
       {state.phase === 'setup' ? (
-        <HomeScreen />
+        state.players.length === 0 ? (
+          <PlayerSetup />
+        ) : (
+          <HomeScreen />
+        )
       ) : (
         <div className="App">
           <h1>Game in progress...</h1>
