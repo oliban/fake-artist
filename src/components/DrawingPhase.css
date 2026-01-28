@@ -1,0 +1,160 @@
+.drawing-phase {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  animation: fadeIn var(--transition-base);
+}
+
+.drawing-phase h1 {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.round-indicator {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.drawing-phase-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+}
+
+.drawing-instructions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.instruction-text {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(77, 168, 218, 0.1) 100%);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-info);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.category-hint {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: center;
+  padding: var(--spacing-md);
+  background: rgba(78, 205, 196, 0.1);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-info);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.drawing-round-info {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-primary);
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(255, 160, 122, 0.1) 100%);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-primary);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.drawing-phase-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.done-button {
+  width: 100%;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, var(--color-success) 0%, #5AB86F 100%);
+}
+
+.skip-button {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 1rem;
+  background: linear-gradient(135deg, var(--color-warning) 0%, #FFB347 100%);
+  border-color: var(--color-warning);
+}
+
+.skip-button:hover {
+  background: linear-gradient(135deg, #FFB347 0%, var(--color-warning) 100%);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .drawing-phase {
+    padding: var(--spacing-sm);
+  }
+
+  .drawing-phase-card {
+    padding: var(--spacing-lg);
+  }
+
+  .instruction-text {
+    font-size: 1.1rem;
+    padding: var(--spacing-md);
+  }
+
+  .drawing-round-info {
+    font-size: 1.1rem;
+  }
+
+  .done-button {
+    font-size: 1.1rem;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .drawing-phase {
+    padding: var(--spacing-xs);
+  }
+
+  .drawing-phase-card {
+    padding: var(--spacing-md);
+    gap: var(--spacing-lg);
+  }
+
+  .instruction-text {
+    font-size: 1rem;
+    padding: var(--spacing-md);
+  }
+
+  .category-hint {
+    font-size: 1rem;
+    padding: var(--spacing-sm);
+  }
+
+  .drawing-round-info {
+    font-size: 1rem;
+    padding: var(--spacing-sm);
+  }
+
+  .done-button {
+    font-size: 1rem;
+    padding: var(--spacing-md);
+  }
+
+  .skip-button {
+    font-size: 0.9rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}

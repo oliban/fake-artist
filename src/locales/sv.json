@@ -43,7 +43,8 @@
     "round": "Omgång {{current}} av {{total}}",
     "category": "Kategori: {{category}}",
     "nextRound": "Nästa Omgång",
-    "finishDrawing": "Avsluta Ritande & Rösta"
+    "finishDrawing": "Avsluta Ritande & Rösta",
+    "skipWord": "Hoppa Över Ord & Starta Om"
   },
   "voting": {
     "title": "Röstningsfas",
