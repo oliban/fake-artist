@@ -43,7 +43,8 @@
     "round": "Round {{current}} of {{total}}",
     "category": "Category: {{category}}",
     "nextRound": "Next Round",
-    "finishDrawing": "Finish Drawing & Vote"
+    "finishDrawing": "Finish Drawing & Vote",
+    "skipWord": "Skip Word & Restart Round"
   },
   "voting": {
     "title": "Voting Phase",

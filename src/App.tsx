@@ -5,6 +5,7 @@ import { Layout } from './components/Layout';
 import { HomeScreen } from './components/HomeScreen';
 import { StatisticsScreen } from './components/StatisticsScreen';
 import { RoleReveal } from './components/RoleReveal';
+import { DrawingPhase } from './components/DrawingPhase';
 import './App.css';
 
 function App() {
@@ -24,6 +25,14 @@ function App() {
     return (
       <Layout>
         <RoleReveal />
+      </Layout>
+    );
+  }
+
+  if (state.phase === 'drawing') {
+    return (
+      <Layout>
+        <DrawingPhase />
       </Layout>
     );
   }
