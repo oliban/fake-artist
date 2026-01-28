@@ -1,5 +1,7 @@
 export type GamePhase =
   | 'setup'
+  | 'playerSetup'
+  | 'gameSettings'
   | 'roleReveal'
   | 'drawing'
   | 'voting'

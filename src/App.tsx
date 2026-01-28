@@ -27,6 +27,14 @@ function App() {
     );
   }
 
+  if (state.phase === 'playerSetup') {
+    return (
+      <Layout>
+        <PlayerSetup />
+      </Layout>
+    );
+  }
+
   if (state.phase === 'gameSettings') {
     return (
       <Layout>
@@ -86,11 +94,7 @@ function App() {
   return (
     <Layout>
       {state.phase === 'setup' ? (
-        state.players.length === 0 ? (
-          <PlayerSetup />
-        ) : (
-          <HomeScreen />
-        )
+        <HomeScreen />
       ) : (
         <div className="App">
           <h1>Game in progress...</h1>

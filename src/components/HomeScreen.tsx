@@ -12,17 +12,11 @@ export const HomeScreen: React.FC = () => {
 
   const handleNewGame = () => {
     resetGame();
-    // After reset, we'll be in 'setup' phase with no players
-    // This could navigate to a player setup screen when that's implemented
+    setPhase('playerSetup');
   };
 
   const handleContinueGame = () => {
-    // If there are players, continue to the next phase (placeholder for now)
-    // This will navigate to player setup screen when implemented
-    // For now, it could start the game by going to roleReveal phase
-    if (state.players.length >= 3) {
-      setPhase('roleReveal');
-    }
+    setPhase('playerSetup');
   };
 
   const handleViewStatistics = () => {
