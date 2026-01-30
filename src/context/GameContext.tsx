@@ -21,6 +21,7 @@ interface GameContextType {
   setVoteCounts: (counts?: Record<number, number>) => void;
   setFakeArtistGuess: (guess?: string) => void;
   resetGame: () => void;
+  resetGameKeepPlayers: () => void;
   resetRound: () => void;
   updatePlayerViewedRole: (playerIndex: number, viewed: boolean) => void;
   removePlayer: (playerName: string) => void;
@@ -143,6 +144,16 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
     }));
   };
 
+  const resetGameKeepPlayers = () => {
+    setState((prev) => ({
+      ...INITIAL_GAME_STATE,
+      settings: prev.settings, // Preserve settings
+      recentlyUsedWords: prev.recentlyUsedWords, // Preserve word history
+      players: prev.players.map((p) => ({ ...p, hasViewedRole: false })), // Keep players but reset viewed status
+      scores: Object.fromEntries(prev.players.map((p) => [p.name, 0])), // Reset scores to 0
+    }));
+  };
+
   const resetRound = () => {
     setState((prev) => ({
       ...prev,
@@ -244,6 +255,7 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
     setVoteCounts,
     setFakeArtistGuess,
     resetGame,
+    resetGameKeepPlayers,
     resetRound,
     updatePlayerViewedRole,
     removePlayer,

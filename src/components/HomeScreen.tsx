@@ -1,27 +1,50 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useGame } from '../context/GameContext';
 import { useTranslation } from 'react-i18next';
 import './HomeScreen.css';
 
 export const HomeScreen: React.FC = () => {
-  const { state, resetGame, setPhase } = useGame();
+  const { state, resetGame, resetGameKeepPlayers, setPhase } = useGame();
   const { t } = useTranslation();
+  const [showNewGameModal, setShowNewGameModal] = useState(false);
 
   // Check if there's a saved game (players exist, meaning game setup was started)
   const hasSavedGame = state.players.length > 0;
 
-  const handleNewGame = () => {
+  // Check if game is in progress (past player setup)
+  const hasGameInProgress = hasSavedGame && state.phase !== 'setup' && state.phase !== 'playerSetup';
+
+  const handleNewGameClick = () => {
+    if (hasSavedGame) {
+      setShowNewGameModal(true);
+    } else {
+      resetGame();
+      setPhase('playerSetup');
+    }
+  };
+
+  const handleNewGameFresh = () => {
     resetGame();
     setPhase('playerSetup');
+    setShowNewGameModal(false);
+  };
+
+  const handleNewGameKeepPlayers = () => {
+    resetGameKeepPlayers();
+    setPhase('playerSetup');
+    setShowNewGameModal(false);
   };
 
   const handleContinueGame = () => {
-    setPhase('playerSetup');
+    // If we're on setup phase but have players, go to player setup
+    // Otherwise continue where we left off (phase is already set)
+    if (state.phase === 'setup') {
+      setPhase('playerSetup');
+    }
+    // If phase is anything else, we just stay at home and the App will render the right component
   };
 
   const handleViewStatistics = () => {
-    // Navigate to statistics view
-    // This will be implemented when statistics screen is created
     console.log('View statistics clicked');
   };
 
@@ -34,7 +57,7 @@ export const HomeScreen: React.FC = () => {
         <div className="home-buttons">
           <button
             className="home-button primary"
-            onClick={handleNewGame}
+            onClick={handleNewGameClick}
           >
             {t('home.newGame')}
           </button>
@@ -44,7 +67,7 @@ export const HomeScreen: React.FC = () => {
               className="home-button secondary"
               onClick={handleContinueGame}
             >
-              {t('home.continueGame')}
+              {hasGameInProgress ? t('home.continueGame') : t('home.continueSetup')}
             </button>
           )}
 
@@ -56,6 +79,38 @@ export const HomeScreen: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {showNewGameModal && (
+        <div className="modal-overlay" onClick={() => setShowNewGameModal(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2 className="modal-title">{t('home.newGameModal.title')}</h2>
+            <p className="modal-description">{t('home.newGameModal.description')}</p>
+
+            <div className="modal-buttons">
+              <button
+                className="modal-button keep-players"
+                onClick={handleNewGameKeepPlayers}
+              >
+                {t('home.newGameModal.keepPlayers')}
+              </button>
+
+              <button
+                className="modal-button fresh-start"
+                onClick={handleNewGameFresh}
+              >
+                {t('home.newGameModal.freshStart')}
+              </button>
+
+              <button
+                className="modal-button cancel outline"
+                onClick={() => setShowNewGameModal(false)}
+              >
+                {t('common.cancel')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
